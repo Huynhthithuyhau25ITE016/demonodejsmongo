@@ -39,5 +39,14 @@ router.post('/add', async function(req, res, next) {
         next(err);
     }
 });
+// Xóa dữ liệu
+router.get('/form-delete/:id', async function(req, res, next) {
+    try {
+        await user.findByIdAndDelete(req.params.id);
+        res.redirect('/');
+    } catch (err) {
+        next(err);
+    }
+});
 
 module.exports = router;

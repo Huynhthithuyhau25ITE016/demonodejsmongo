@@ -1,9 +1,27 @@
+
 var express = require('express');
 var router = express.Router();
 
-/* GET home page. */
-router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+const mongoose = require('mongoose');
+
+mongoose.connect('mongodb://127.0.0.1:27017/quandb')
+    .then(() => console.log('Kết nối MongoDB thành công'))
+    .catch(err => console.log('Lỗi kết nối MongoDB:', err));
+
+const userSchema = new mongoose.Schema({
+    name: String,
+    age: Number
+});
+
+const user = mongoose.model('user', userSchema);
+
+router.get('/', async function(req, res, next) {
+    try {
+        const userFind = await user.find();
+        res.render('index', { ds: userFind });
+    } catch (err) {
+        next(err);
+    }
 });
 
 module.exports = router;

@@ -23,5 +23,21 @@ router.get('/', async function(req, res, next) {
         next(err);
     }
 });
+router.get('/form-add', function(req, res, next) {
+    res.render('form-add', {});
+});
+
+router.post('/add', async function(req, res, next) {
+    try {
+        await user.create({
+            name: req.body.name,
+            age: Number(req.body.age)
+        });
+
+        res.redirect('/');
+    } catch (err) {
+        next(err);
+    }
+});
 
 module.exports = router;

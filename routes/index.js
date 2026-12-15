@@ -48,5 +48,35 @@ router.get('/form-delete/:id', async function(req, res, next) {
         next(err);
     }
 });
+// Gọi form update
+router.get('/form-update/:id', async function(req, res, next) {
+    try {
+        const userFind = await user.findById(req.params.id);
 
+        if (!userFind) {
+            return res.status(404).send('Không tìm thấy người dùng');
+        }
+
+        res.render('form-update', { user: userFind });
+    } catch (err) {
+        next(err);
+    }
+});
+// Hàm cập nhật dữ liệu
+router.post('/update', async function(req, res, next) {
+    try {
+        await user.findByIdAndUpdate(
+            req.body.id,
+            {
+                name: req.body.name,
+                age: Number(req.body.age)
+            },
+            { runValidators: true }
+        );
+
+        res.redirect('/');
+    } catch (err) {
+        next(err);
+    }
+});
 module.exports = router;
